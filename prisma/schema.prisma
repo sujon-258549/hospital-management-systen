@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  mobile             String    @id // primary key
+  email              String    @unique
+  password           String
+  role               Role      @default(USER)
+  isDeleted          Boolean   @default(false)
+  needpasswordchange Boolean   @default(true)
+  passwordChangedAt  DateTime?
+  isActive           Boolean   @default(true)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  userInfo UserInfo?
+}
+
+model UserInfo {
+  id             String      @id @default(uuid())
+  mobile         String      @unique
+  user           User        @relation(fields: [mobile], references: [mobile])
+  name           String
+  phone          String?
+  address        String?
+  profileImage   String?
+  fatherName     String?
+  motherName     String?
+  dateOfBirth    DateTime?
+  gender         Gender?
+  bloodGroup     BloodGroup?
+  religion       String?
+  nationality    String?
+  city           String?
+  hospitalName   String?
+  department     String?
+  designation    String?
+  specialization String?
+  nationalIdNumber String?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+}
+
+// Enum for roles
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  DOCTOR
+  USER
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  TRANSGENDER
+  OTHER
+}
+
+enum BloodGroup {
+  A_POSITIVE
+  A_NEGATIVE
+  B_POSITIVE
+  B_NEGATIVE
+  AB_POSITIVE
+  AB_NEGATIVE
+  O_POSITIVE
+  O_NEGATIVE
+}
